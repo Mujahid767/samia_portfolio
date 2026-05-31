@@ -17,8 +17,12 @@ app.use('/api/certificates', certsRouter);
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
-initDB().then(() => {
+initDB().catch(err => console.error('DB init error:', err.message));
+
+if (process.env.VERCEL !== '1') {
   app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    console.log(`Server running on http://localhost:${PORT}`);
   });
-});
+}
+
+module.exports = app;
